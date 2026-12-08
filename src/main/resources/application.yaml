@@ -1,4 +1,10 @@
 spring:
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        model: qwen2.5:3b
+        temperature: 0.7
   application:
     name: OficioCR
 
@@ -14,6 +20,7 @@ spring:
     baseline-on-migrate: true
 
   jpa:
+    open-in-view: false
     hibernate:
       ddl-auto: validate
     show-sql: true
