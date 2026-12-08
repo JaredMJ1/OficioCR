@@ -26,6 +26,7 @@ public class CategoriaService {
     }
     public Categoria create(Categoria categoria) {
         categoria.setId(null);
+        categoria.setActivo(true);
         return categoriaRepository.save(categoria);
     }
     @Transactional

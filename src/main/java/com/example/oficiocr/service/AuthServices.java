@@ -101,7 +101,7 @@ public class AuthServices {
                     "El usuario ya existe"
             );
         }
-        if (request.rol_id() != 2 && request.rol_id() != 3) {
+        if (request.rol_id() != 1 && request.rol_id() != 2) {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
                     "El rol seleccionado no es válido"
