@@ -10,10 +10,12 @@ import java.util.Optional;
 @Repository
 public interface ServicioRepository extends JpaRepository<Servicio, Long> {
 
+
     @Override
     List<Servicio> findAll();
 
     @Override
     Optional<Servicio> findById(Long id);
+
 
 }

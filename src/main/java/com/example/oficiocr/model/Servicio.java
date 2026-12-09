@@ -26,7 +26,9 @@ public class Servicio {
     @Column(nullable = false, length = 150)
     private String nombre;
 
+
     @Column(nullable = false, columnDefinition = "TEXT")
+
     private String descripcion;
 
     @Column(nullable = false, precision = 12, scale = 2)
@@ -44,19 +46,4 @@ public class Servicio {
     @Column(name = "actualizado_en", nullable = false)
     private OffsetDateTime actualizadoEn;
 
-    @PrePersist
-    protected void onCreate() {
-        OffsetDateTime ahora = OffsetDateTime.now();
-        creadoEn = ahora;
-        actualizadoEn = ahora;
-
-        if (activo == null) {
-            activo = true;
-        }
-    }
-
-    @PreUpdate
-    protected void onUpdate() {
-        actualizadoEn = OffsetDateTime.now();
-    }
 }
