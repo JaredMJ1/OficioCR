@@ -12,25 +12,51 @@ import java.time.OffsetDateTime;
 @Setter
 @Table(name = "servicio")
 public class Servicio {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @Column(nullable = false)
-    int trabajador_id;
-    @Column(nullable = false)
-    int categoria_id;
-    @Column(nullable = false, length = 100)
-    String nombre;
-    @Column(nullable = false,length = 255)
-    String descripcion;
+
+    @Column(name = "trabajador_id", nullable = false)
+    private Long trabajadorId;
+
+    @Column(name = "categoria_id", nullable = false)
+    private Long categoriaId;
+
+    @Column(nullable = false, length = 150)
+    private String nombre;
+
+    @Column(nullable = false, columnDefinition = "TEXT")
+    private String descripcion;
+
     @Column(nullable = false, precision = 12, scale = 2)
-    BigDecimal precio;
-    @Column(nullable = false,length = 150)
-    String zona;
+    private BigDecimal precio;
+
+    @Column(nullable = false, length = 150)
+    private String zona;
+
     @Column(nullable = false)
-    Boolean activo;
-    @Column(name = "creado_en", nullable = false,updatable = false)
-    OffsetDateTime creadoEn;
-    @Column(name = "actualizado_en", nullable = false,updatable = false)
-    OffsetDateTime actualizadoEn;
+    private Boolean activo;
+
+    @Column(name = "creado_en", nullable = false, updatable = false)
+    private OffsetDateTime creadoEn;
+
+    @Column(name = "actualizado_en", nullable = false)
+    private OffsetDateTime actualizadoEn;
+
+    @PrePersist
+    protected void onCreate() {
+        OffsetDateTime ahora = OffsetDateTime.now();
+        creadoEn = ahora;
+        actualizadoEn = ahora;
+
+        if (activo == null) {
+            activo = true;
+        }
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        actualizadoEn = OffsetDateTime.now();
+    }
 }
