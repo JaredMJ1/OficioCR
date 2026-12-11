@@ -34,7 +34,12 @@ public class MensajeService {
         this.notificacionRepository = notificacionRepository;
     }
 
-    public List<Mensaje> obtenerPorConversacion(Long conversacionId) {
+    public List<Mensaje> obtenerPorConversacion(
+            Long conversacionId,
+            Long usuarioId
+    ) {
+        validarParticipante(conversacionId, usuarioId);
+
         return mensajeRepository
                 .findByConversacionIdAndActivoTrueOrderByEnviadoEnAsc(
                         conversacionId
@@ -42,7 +47,7 @@ public class MensajeService {
     }
 
     @Transactional
-    public Mensaje enviar(Mensaje mensaje) {
+    public Mensaje enviar(Mensaje mensaje, Long usuarioId) {
 
         if (mensaje.getContenido() == null ||
                 mensaje.getContenido().isBlank()) {
@@ -51,38 +56,29 @@ public class MensajeService {
             );
         }
 
-        if (mensaje.getConversacionId() == null ||
-                mensaje.getRemitenteId() == null) {
+        if (mensaje.getConversacionId() == null) {
             throw new IllegalArgumentException(
-                    "Debe indicar la conversación y el remitente"
+                    "Debe indicar la conversación"
             );
         }
 
         Conversacion conversacion = conversacionRepository
                 .findById(mensaje.getConversacionId())
-                .orElseThrow(() -> new IllegalArgumentException(
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
                         "La conversación no existe"
                 ));
 
         if (!Boolean.TRUE.equals(conversacion.getActivo())) {
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
-                    "No se pueden enviar mensajes a una conversación inactiva"
+                    "La conversación está inactiva"
             );
         }
 
-        boolean esParticipante =
-                participanteRepository.existsByConversacionIdAndUsuarioIdAndActivoTrue(
-                        mensaje.getConversacionId(),
-                        mensaje.getRemitenteId()
-                );
+        validarParticipante(mensaje.getConversacionId(), usuarioId);
 
-        if (!esParticipante) {
-            throw new IllegalArgumentException(
-                    "El remitente no pertenece a esta conversación"
-            );
-        }
-
+        mensaje.setRemitenteId(usuarioId);
         mensaje.setActivo(true);
 
         Mensaje mensajeGuardado = mensajeRepository.save(mensaje);
@@ -95,9 +91,7 @@ public class MensajeService {
         for (ConversacionParticipante participante : participantes) {
 
             if (Boolean.TRUE.equals(participante.getActivo())
-                    && !participante.getUsuarioId().equals(
-                    mensaje.getRemitenteId()
-            )) {
+                    && !participante.getUsuarioId().equals(usuarioId)) {
 
                 Notificacion notificacion = new Notificacion();
 
@@ -118,5 +112,24 @@ public class MensajeService {
         }
 
         return mensajeGuardado;
+    }
+
+    private void validarParticipante(
+            Long conversacionId,
+            Long usuarioId
+    ) {
+        boolean esParticipante =
+                participanteRepository
+                        .existsByConversacionIdAndUsuarioIdAndActivoTrue(
+                                conversacionId,
+                                usuarioId
+                        );
+
+        if (!esParticipante) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "No perteneces a esta conversación"
+            );
+        }
     }
 }

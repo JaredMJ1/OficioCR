@@ -60,4 +60,19 @@ public class ConversacionService {
     public List<Conversacion> obtenerActivas() {
         return conversacionRepository.findByActivoTrue();
     }
+
+    public List<Conversacion> obtenerPorUsuario(Long usuarioId) {
+
+        List<ConversacionParticipante> participantes =
+                participanteRepository.findByUsuarioIdAndActivoTrue(usuarioId);
+
+        List<Long> conversacionIds = participantes.stream()
+                .map(ConversacionParticipante::getConversacionId)
+                .toList();
+
+        return conversacionRepository.findAllById(conversacionIds)
+                .stream()
+                .filter(c -> Boolean.TRUE.equals(c.getActivo()))
+                .toList();
+    }
 }

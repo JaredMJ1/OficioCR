@@ -8,9 +8,11 @@ import java.time.LocalDate;
 import java.time.OffsetDateTime;
 
 @Entity
+
+@Table(name = "solicitud")
 @Getter
 @Setter
-@Table(name = "solicitud")
+
 public class Solicitud {
 
     @Id
@@ -26,7 +28,8 @@ public class Solicitud {
     @Column(name = "estado_solicitud_id", nullable = false)
     private Long estadoSolicitudId;
 
-    @Column(nullable = false, columnDefinition = "TEXT")
+
+    @Column(nullable = false, columnDefinition = "text")
     private String descripcion;
 
     @Column(nullable = false, length = 255)
@@ -36,6 +39,7 @@ public class Solicitud {
     private LocalDate fechaSolicitada;
 
     @Column(nullable = false)
+
     private Boolean activo;
 
     @Column(name = "creado_en", nullable = false, updatable = false)

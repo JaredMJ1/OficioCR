@@ -12,6 +12,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
 import java.util.List;
 
 @Configuration
@@ -20,6 +21,9 @@ import java.util.List;
 public class SecurityConfig {
 
     @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+
+        JwtAuthenticationConverter converter = new JwtAuthenticationConverter();
     public SecurityFilterChain securityFilterChain(
             HttpSecurity http) throws Exception {
 
@@ -42,6 +46,7 @@ public class SecurityConfig {
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(session ->
+                        session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                         session.sessionCreationPolicy(
                                 SessionCreationPolicy.STATELESS
                         )
@@ -74,6 +79,15 @@ public class SecurityConfig {
         );
 
         configuration.setAllowedMethods(
+                List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
+        );
+
+        configuration.setAllowedHeaders(
+                List.of("Authorization", "Content-Type", "Accept")
+        );
+
+        configuration.setMaxAge(3600L);
+
                 List.of("GET", "POST", "PUT", "DELETE", "OPTIONS")
         );
 
@@ -88,4 +102,5 @@ public class SecurityConfig {
 
         return source;
     }
+}
 }

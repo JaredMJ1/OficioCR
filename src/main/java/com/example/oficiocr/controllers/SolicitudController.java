@@ -1,87 +1,78 @@
 package com.example.oficiocr.controllers;
 
-import com.example.oficiocr.dto.SolicitudDTO;
-import com.example.oficiocr.mappers.SolicitudMapper;
 import com.example.oficiocr.model.Solicitud;
 import com.example.oficiocr.service.SolicitudService;
-import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
-import java.net.URI;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/v1/solicitudes")
-@Slf4j
+@RequestMapping("/api/solicitudes")
 public class SolicitudController {
 
     private final SolicitudService solicitudService;
-    private final SolicitudMapper solicitudMapper;
 
-    public SolicitudController(
-            SolicitudService solicitudService,
-            SolicitudMapper solicitudMapper
-    ) {
+    public SolicitudController(SolicitudService solicitudService) {
         this.solicitudService = solicitudService;
-        this.solicitudMapper = solicitudMapper;
     }
 
     @GetMapping
-    public List<SolicitudDTO> findAll() {
-        log.info("Iniciando lista de solicitudes");
-        return solicitudMapper.toDtoList(solicitudService.findAll());
+    public ResponseEntity<List<Solicitud>> obtenerTodas() {
+        return ResponseEntity.ok(solicitudService.obtenerTodas());
+    }
+
+    @GetMapping("/activas")
+    public ResponseEntity<List<Solicitud>> obtenerActivas() {
+        return ResponseEntity.ok(solicitudService.obtenerActivas());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<SolicitudDTO> findById(@PathVariable Long id) {
-        log.info("Iniciando solicitud por id: {}", id);
+    public ResponseEntity<Solicitud> obtenerPorId(@PathVariable Long id) {
+        return ResponseEntity.ok(solicitudService.obtenerPorId(id));
+    }
 
-        return ResponseEntity.of(
-                solicitudService.findBySolicitud(id)
-                        .map(solicitudMapper::toDto)
-        );
+    @GetMapping("/cliente/{clienteId}")
+    public ResponseEntity<List<Solicitud>> obtenerPorCliente(
+            @PathVariable Long clienteId) {
+        return ResponseEntity.ok(
+                solicitudService.obtenerPorCliente(clienteId));
+    }
+
+    @GetMapping("/servicio/{servicioId}")
+    public ResponseEntity<List<Solicitud>> obtenerPorServicio(
+            @PathVariable Long servicioId) {
+        return ResponseEntity.ok(
+                solicitudService.obtenerPorServicio(servicioId));
+    }
+
+    @GetMapping("/estado/{estadoSolicitudId}")
+    public ResponseEntity<List<Solicitud>> obtenerPorEstado(
+            @PathVariable Long estadoSolicitudId) {
+        return ResponseEntity.ok(
+                solicitudService.obtenerPorEstado(estadoSolicitudId));
     }
 
     @PostMapping
-    public ResponseEntity<SolicitudDTO> create(
-            @RequestBody SolicitudDTO solicitudDTO
-    ) {
-        Solicitud creada = solicitudService.create(
-                solicitudMapper.toEntity(solicitudDTO)
-        );
-
-        URI uri = ServletUriComponentsBuilder
-                .fromCurrentRequest()
-                .path("/{id}")
-                .buildAndExpand(creada.getId())
-                .toUri();
-
-        return ResponseEntity
-                .created(uri)
-                .body(solicitudMapper.toDto(creada));
+    public ResponseEntity<Solicitud> registrar(
+            @RequestBody Solicitud solicitud) {
+        Solicitud nueva = solicitudService.registrar(solicitud);
+        return ResponseEntity.status(HttpStatus.CREATED).body(nueva);
     }
 
-    @PutMapping("/{id}")
-    public ResponseEntity<SolicitudDTO> update(
+    @PatchMapping("/{id}/estado")
+    public ResponseEntity<Solicitud> actualizarEstado(
             @PathVariable Long id,
-            @RequestBody SolicitudDTO solicitudDTO
-    ) {
-        return ResponseEntity.of(
-                solicitudService.update(
-                        id,
-                        solicitudMapper.toEntity(solicitudDTO)
-                ).map(solicitudMapper::toDto)
-        );
+            @RequestParam Long estadoSolicitudId) {
+        return ResponseEntity.ok(
+                solicitudService.actualizarEstado(id, estadoSolicitudId));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
-        log.info("Eliminando solicitud por id: {}", id);
+    public ResponseEntity<Void> desactivar(@PathVariable Long id) {
+        solicitudService.desactivar(id);
+        return ResponseEntity.noContent().build();
 
-        return solicitudService.delete(id)
-                ? ResponseEntity.noContent().build()
-                : ResponseEntity.notFound().build();
     }
 }

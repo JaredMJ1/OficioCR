@@ -46,10 +46,14 @@ public class AuthServices {
                     "Usuario o contraseña incorrecto"
             );
         }
+
         Usuario usuario = usuarioRepository
                 .findByCorreo(request.correo())
                 .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.UNAUTHORIZED, "Usuario no existe"));
+                        HttpStatus.UNAUTHORIZED,
+                        "Usuario no existe"
+                ));
+
         if (!passwordEncoder.matches(
                 request.password(),
                 usuario.getPassword_hash()
@@ -69,9 +73,11 @@ public class AuthServices {
                 .issuedAt(now)
                 .expiresAt(now.plus(duracion, ChronoUnit.SECONDS))
                 .claim("rol", String.valueOf(usuario.getRol_id()))
+                .claim("usuarioId", usuario.getId())
                 .build();
 
         JwsHeader header = JwsHeader.with(MacAlgorithm.HS256).build();
+
         String token = jwtEncoder.encode(
                 JwtEncoderParameters.from(header, claims)
         ).getTokenValue();
@@ -101,6 +107,8 @@ public class AuthServices {
                     "El usuario ya existe"
             );
         }
+
+        if (request.rol_id() != 2 && request.rol_id() != 3) {
         if (request.rol_id() != 1 && request.rol_id() != 2) {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
@@ -121,6 +129,31 @@ public class AuthServices {
         usuario.setTelefono(request.telefono());
         usuario.setRol_id(request.rol_id());
         usuario.setActivo(true);
+
+        usuarioRepository.save(usuario);
+    }
+
+    // Método temporal para cambiar la contraseña de un usuario de prueba.
+    public void cambiarPasswordPrueba(Long usuarioId, String nuevaPassword) {
+
+        if (nuevaPassword == null || nuevaPassword.length() < 8) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "La contraseña debe tener al menos 8 caracteres"
+            );
+        }
+
+        Usuario usuario = usuarioRepository.findById(usuarioId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Usuario no encontrado"
+                ));
+
+        usuario.setPassword_hash(passwordEncoder.encode(nuevaPassword));
+
+        usuarioRepository.save(usuario);
+    }
+}
         usuarioRepository.save(usuario);
     }
 }

@@ -10,6 +10,15 @@ import java.util.Optional;
 @Repository
 public interface SolicitudRepository extends JpaRepository<Solicitud, Long> {
 
+    List<Solicitud> findByClienteId(Long clienteId);
+
+    List<Solicitud> findByClienteIdAndActivoTrueOrderByCreadoEnDesc(Long clienteId);
+
+    List<Solicitud> findByServicioId(Long servicioId);
+
+    List<Solicitud> findByEstadoSolicitudId(Long estadoSolicitudId);
+
+    List<Solicitud> findByActivoTrue();
     @Override
     List<Solicitud> findAll();
 
