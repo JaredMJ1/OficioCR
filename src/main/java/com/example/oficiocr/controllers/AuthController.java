@@ -1,4 +1,3 @@
-
 package com.example.oficiocr.controllers;
 
 import com.example.oficiocr.dto.LoginRequestDTO;
@@ -49,11 +48,3 @@ public class AuthController {
     }
 }
 
-    private final AuthServices authServices;
-
-    @PostMapping("/login")
-    public LoginResponseDTO login(@RequestBody LoginRequestDTO loginRequestDTO) {return authServices.login(loginRequestDTO);}
-    @PostMapping("/register")
-    @ResponseStatus(HttpStatus.CREATED)
-    public void register(@RequestBody RegisterRequestDTO request) {authServices.registrar(request);}
-}

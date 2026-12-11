@@ -1,3 +1,4 @@
+
 package com.example.oficiocr.conversation;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -16,5 +17,10 @@ public interface ConversacionParticipanteRepository
     boolean existsByConversacionIdAndUsuarioIdAndActivoTrue(
             Long conversacionId,
             Long usuarioId
+    );
+
+    List<ConversacionParticipante> findByUsuarioIdAndActivoTrueAndConversacionIdIn(
+            Long usuarioId,
+            List<Long> conversacionIds
     );
 }
