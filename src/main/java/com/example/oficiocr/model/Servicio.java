@@ -26,7 +26,9 @@ public class Servicio {
     @Column(nullable = false, length = 150)
     private String nombre;
 
-    @Column(nullable = false, columnDefinition = "text")
+
+    @Column(nullable = false, columnDefinition = "TEXT")
+
     private String descripcion;
 
     @Column(nullable = false, precision = 12, scale = 2)
@@ -43,4 +45,5 @@ public class Servicio {
 
     @Column(name = "actualizado_en", nullable = false)
     private OffsetDateTime actualizadoEn;
+
 }

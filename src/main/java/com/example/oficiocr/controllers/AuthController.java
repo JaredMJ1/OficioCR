@@ -7,10 +7,12 @@ import com.example.oficiocr.dto.RegisterRequestDTO;
 import com.example.oficiocr.service.AuthServices;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
+
 
 @RestController
 @RequestMapping("/api/v1/auth")
@@ -47,3 +49,11 @@ public class AuthController {
     }
 }
 
+    private final AuthServices authServices;
+
+    @PostMapping("/login")
+    public LoginResponseDTO login(@RequestBody LoginRequestDTO loginRequestDTO) {return authServices.login(loginRequestDTO);}
+    @PostMapping("/register")
+    @ResponseStatus(HttpStatus.CREATED)
+    public void register(@RequestBody RegisterRequestDTO request) {authServices.registrar(request);}
+}

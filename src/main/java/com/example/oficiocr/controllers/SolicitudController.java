@@ -73,5 +73,6 @@ public class SolicitudController {
     public ResponseEntity<Void> desactivar(@PathVariable Long id) {
         solicitudService.desactivar(id);
         return ResponseEntity.noContent().build();
+
     }
 }

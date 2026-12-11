@@ -5,6 +5,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface SolicitudRepository extends JpaRepository<Solicitud, Long> {
@@ -18,4 +19,9 @@ public interface SolicitudRepository extends JpaRepository<Solicitud, Long> {
     List<Solicitud> findByEstadoSolicitudId(Long estadoSolicitudId);
 
     List<Solicitud> findByActivoTrue();
+    @Override
+    List<Solicitud> findAll();
+
+    @Override
+    Optional<Solicitud> findById(Long id);
 }

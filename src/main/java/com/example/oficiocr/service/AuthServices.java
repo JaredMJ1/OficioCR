@@ -1,4 +1,3 @@
-
 package com.example.oficiocr.service;
 
 import com.example.oficiocr.dto.LoginRequestDTO;
@@ -23,7 +22,6 @@ import java.time.temporal.ChronoUnit;
 
 @Service
 public class AuthServices {
-
     private final UsuarioRepository usuarioRepository;
     private final RolRepository rolRepository;
     private final PasswordEncoder passwordEncoder;
@@ -101,7 +99,6 @@ public class AuthServices {
                     "Todos los campos son obligatorios"
             );
         }
-
         String correo = request.correo().trim();
 
         if (usuarioRepository.findByCorreo(correo).isPresent()) {
@@ -112,6 +109,7 @@ public class AuthServices {
         }
 
         if (request.rol_id() != 2 && request.rol_id() != 3) {
+        if (request.rol_id() != 1 && request.rol_id() != 2) {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
                     "El rol seleccionado no es válido"
@@ -156,4 +154,6 @@ public class AuthServices {
         usuarioRepository.save(usuario);
     }
 }
-
+        usuarioRepository.save(usuario);
+    }
+}
