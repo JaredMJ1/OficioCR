@@ -2,15 +2,9 @@ package com.example.oficiocr.service;
 
 import com.example.oficiocr.model.Solicitud;
 import com.example.oficiocr.repository.SolicitudRepository;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
-import java.util.List;
-
-@Service
-import jakarta.transaction.Transactional;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -96,6 +90,8 @@ public class SolicitudService {
         Solicitud solicitud = obtenerPorId(id);
         solicitud.setActivo(false);
         solicitudRepository.save(solicitud);
+    }
+
     public List<Solicitud> findAll() {
         return solicitudRepository.findAll();
     }
@@ -105,6 +101,7 @@ public class SolicitudService {
         return solicitudRepository.findById(id);
     }
 
+    @Transactional
     public Solicitud create(Solicitud solicitud) {
         solicitud.setId(null);
         solicitud.setActivo(true);

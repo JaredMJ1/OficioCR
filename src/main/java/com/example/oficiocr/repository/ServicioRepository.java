@@ -16,6 +16,6 @@ public interface ServicioRepository extends JpaRepository<Servicio, Long> {
 
     @Override
     Optional<Servicio> findById(Long id);
-
+    List<Servicio> findByActivoTrue();
 
 }

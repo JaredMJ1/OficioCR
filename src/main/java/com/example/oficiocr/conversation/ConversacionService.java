@@ -1,3 +1,4 @@
+
 package com.example.oficiocr.conversation;
 
 import org.springframework.stereotype.Service;
@@ -30,6 +31,22 @@ public class ConversacionService {
             throw new IllegalArgumentException(
                     "Los participantes deben ser usuarios diferentes"
             );
+        }
+
+        List<Conversacion> conversacionesUsuario1 =
+                obtenerPorUsuario(usuario1Id);
+
+        for (Conversacion conversacion : conversacionesUsuario1) {
+            boolean participaUsuario2 =
+                    participanteRepository
+                            .existsByConversacionIdAndUsuarioIdAndActivoTrue(
+                                    conversacion.getId(),
+                                    usuario2Id
+                            );
+
+            if (participaUsuario2) {
+                return conversacion;
+            }
         }
 
         Conversacion conversacion = conversacionRepository.save(

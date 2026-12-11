@@ -1,3 +1,4 @@
+
 package com.example.oficiocr.conversation;
 
 import org.springframework.http.HttpStatus;
@@ -39,15 +40,22 @@ public class ConversacionController {
     }
 
     @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
     public Conversacion crear(
-            @RequestParam Long usuario1Id,
-            @RequestParam Long usuario2Id
+            @AuthenticationPrincipal Jwt jwt,
+            @RequestParam Long trabajadorId
     ) {
+        Number usuarioId = jwt.getClaim("usuarioId");
+
+        if (usuarioId == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "No se pudo identificar al usuario"
+            );
+        }
+
         return conversacionService.crearConversacion(
-                usuario1Id,
-                usuario2Id
+                usuarioId.longValue(),
+                trabajadorId
         );
     }
 }
-

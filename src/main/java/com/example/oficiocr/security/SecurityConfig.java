@@ -23,10 +23,6 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
-        JwtAuthenticationConverter converter = new JwtAuthenticationConverter();
-    public SecurityFilterChain securityFilterChain(
-            HttpSecurity http) throws Exception {
-
         JwtAuthenticationConverter converter =
                 new JwtAuthenticationConverter();
 
@@ -47,9 +43,6 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(session ->
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
-                        session.sessionCreationPolicy(
-                                SessionCreationPolicy.STATELESS
-                        )
                 )
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
@@ -88,13 +81,6 @@ public class SecurityConfig {
 
         configuration.setMaxAge(3600L);
 
-                List.of("GET", "POST", "PUT", "DELETE", "OPTIONS")
-        );
-
-        configuration.setAllowedHeaders(
-                List.of("Authorization", "Content-Type")
-        );
-
         UrlBasedCorsConfigurationSource source =
                 new UrlBasedCorsConfigurationSource();
 
@@ -102,5 +88,4 @@ public class SecurityConfig {
 
         return source;
     }
-}
 }
