@@ -22,7 +22,7 @@ import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 
 @Service
-public class AuthServices {
+public class    AuthServices {
 
     private final UsuarioRepository usuarioRepository;
     private final RolRepository rolRepository;

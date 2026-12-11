@@ -1,0 +1,242 @@
+<!doctype html>
+<div class="servicios-container">
+
+  <div class="page-header">
+    <div>
+      <span class="section-label">GESTIÓN DE TRABAJO</span>
+      <h1>Mis servicios</h1>
+      <p>Administra y publica los servicios que ofreces a tus clientes.</p>
+    </div>
+
+    <button class="btn-primary" (click)="abrirFormulario()">
+      <span class="plus-icon">+</span>
+      Publicar servicio
+    </button>
+  </div>
+
+  <div
+    class="message"
+    *ngIf="mensaje"
+    [class.success]="tipoMensaje === 'success'"
+    [class.error]="tipoMensaje === 'error'">
+    {{ mensaje }}
+  </div>
+
+  <div class="toolbar">
+    <div class="search-box">
+      <span class="search-icon">⌕</span>
+      <input
+        type="text"
+        placeholder="Buscar por nombre, categoría o zona..."
+        [(ngModel)]="busqueda">
+    </div>
+
+    <div class="results-count">
+      {{ serviciosFiltrados.length }} servicios publicados
+    </div>
+  </div>
+
+  <div class="loading" *ngIf="cargando">
+    Cargando servicios...
+  </div>
+
+  <div
+    class="services-grid"
+    *ngIf="!cargando && serviciosFiltrados.length > 0">
+
+    <article
+      class="service-card"
+      *ngFor="let servicio of serviciosFiltrados">
+
+      <div class="card-top">
+        <span class="category-tag">
+          {{ obtenerNombreCategoria(servicio.categoriaId) }}
+        </span>
+
+        <span class="status-tag">Activo</span>
+      </div>
+
+      <h2>{{ servicio.nombre }}</h2>
+
+      <p class="service-description">
+        {{ servicio.descripcion }}
+      </p>
+
+      <div class="service-location">
+        <span>⌖</span>
+        {{ servicio.zona }}
+      </div>
+
+      <div class="card-divider"></div>
+
+      <div class="card-bottom">
+        <div class="price">
+          <small>Precio</small>
+          <strong>
+            {{ servicio.precio | currency:'CRC':'symbol':'1.0-0' }}
+          </strong>
+        </div>
+
+        <div class="card-actions">
+          <button
+            class="btn-edit"
+            (click)="editarServicio(servicio)">
+            Editar
+          </button>
+
+          <button
+            class="btn-delete"
+            (click)="eliminarServicio(servicio.id)">
+            Desactivar
+          </button>
+        </div>
+      </div>
+
+    </article>
+  </div>
+
+  <div
+    class="empty-state"
+    *ngIf="!cargando && serviciosFiltrados.length === 0">
+
+    <div class="empty-icon">▤</div>
+
+    <h2>No hay servicios disponibles</h2>
+
+    <p>
+      No encontramos servicios publicados.
+      Puedes publicar tu primer servicio para comenzar.
+    </p>
+
+    <button class="btn-primary" (click)="abrirFormulario()">
+      Publicar mi primer servicio
+    </button>
+  </div>
+
+</div>
+
+<div
+  class="modal-overlay"
+  *ngIf="mostrarFormulario"
+  (click)="cerrarFormulario()">
+
+  <div
+    class="modal-content"
+    (click)="$event.stopPropagation()">
+
+    <div class="modal-header">
+      <div>
+        <span class="section-label">MIS SERVICIOS</span>
+
+        <h2>
+          {{ editando ? 'Editar servicio' : 'Publicar servicio' }}
+        </h2>
+
+        <p>
+          {{ editando
+            ? 'Actualiza la información de tu servicio.'
+            : 'Completa la información para ofrecer tu servicio.' }}
+        </p>
+      </div>
+
+      <button
+        class="close-button"
+        type="button"
+        (click)="cerrarFormulario()">
+        ×
+      </button>
+    </div>
+
+    <form (ngSubmit)="guardarServicio()">
+
+      <div class="form-group">
+        <label for="nombre">Nombre del servicio</label>
+
+        <input
+          id="nombre"
+          type="text"
+          name="nombre"
+          placeholder="Ej. Reparación de computadoras"
+          [(ngModel)]="servicioSeleccionado.nombre"
+          maxlength="100"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label for="categoria">Categoría</label>
+
+        <select
+          id="categoria"
+          name="categoriaId"
+          [(ngModel)]="servicioSeleccionado.categoriaId"
+          required>
+
+          <option [ngValue]="0" disabled>
+            Selecciona una categoría
+          </option>
+
+          <option
+            *ngFor="let categoria of categorias"
+            [ngValue]="categoria.id">
+            {{ categoria.nombre }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="descripcion">Descripción</label>
+
+        <textarea
+          id="descripcion"
+          name="descripcion"
+          rows="4"
+          placeholder="Describe el servicio que ofreces..."
+          [(ngModel)]="servicioSeleccionado.descripcion"
+          required>
+        </textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="precio">Precio (₡)</label>
+
+          <input
+            id="precio"
+            type="number"
+            name="precio"
+            min="1"
+            step="0.01"
+            placeholder="15000"
+            [(ngModel)]="servicioSeleccionado.precio"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label for="zona">Zona de trabajo</label>
+
+          <input
+            id="zona"
+            type="text"
+            name="zona"
+            placeholder="Ej. Ciudad Quesada"
+            [(ngModel)]="servicioSeleccionado.zona"
+            required>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button
+          type="button"
+          class="btn-cancel"
+          (click)="cerrarFormulario()">
+          Cancelar
+        </button>
+
+        <button type="submit" class="btn-primary">
+          {{ editando ? 'Guardar cambios' : 'Publicar servicio' }}
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

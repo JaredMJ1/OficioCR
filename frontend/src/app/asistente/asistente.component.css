@@ -1,0 +1,346 @@
+
+:host {
+  display: block;
+  height: calc(100dvh - 68px);
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.chat-container {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  max-width: 1050px;
+  margin: 0 auto;
+  color: var(--text);
+  background: var(--bg);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Encabezado */
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 18px 25px;
+  border-bottom: 1px solid var(--line);
+  flex-shrink: 0;
+}
+
+.avatar-ia,
+.avatar-mensaje {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #171717;
+  font-size: 21px;
+  font-weight: bold;
+}
+
+.chat-header h1 {
+  font-size: 17px;
+  margin: 0 0 4px;
+}
+
+.chat-header span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Área de conversación */
+
+.chat-messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 35px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  scroll-behavior: smooth;
+}
+
+/* Bienvenida */
+
+.bienvenida {
+  margin: auto;
+  width: 100%;
+  max-width: 600px;
+  text-align: center;
+  padding: 25px 0;
+}
+
+.bienvenida-icono {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--primary);
+  font-size: 35px;
+}
+
+.bienvenida h2 {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.bienvenida > p {
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+.sugerencias {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.sugerencias button {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--card);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .2s, transform .2s;
+}
+
+.sugerencias button:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+/* Mensajes */
+
+.mensaje {
+  display: flex;
+  width: 100%;
+  gap: 12px;
+  animation: aparecer .25s ease;
+}
+
+.mensaje-usuario {
+  justify-content: flex-end;
+}
+
+.burbuja {
+  max-width: 75%;
+  padding: 13px 18px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+}
+
+.burbuja.usuario {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px 18px 4px 18px;
+}
+
+.mensaje-asistente {
+  align-items: flex-start;
+}
+
+.avatar-mensaje {
+  width: 34px;
+  height: 34px;
+  font-size: 19px;
+}
+
+.contenido-asistente {
+  flex: 1;
+  min-width: 0;
+  padding-top: 5px;
+}
+
+.nombre-asistente {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.respuesta {
+  line-height: 1.85;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.fecha {
+  display: block;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* Indicador de escritura */
+
+.escribiendo {
+  display: flex;
+  gap: 5px;
+  padding: 10px 0;
+}
+
+.escribiendo span {
+  width: 8px;
+  height: 8px;
+  background: var(--primary);
+  border-radius: 50%;
+  animation: pulsar 1s infinite alternate;
+}
+
+.escribiendo span:nth-child(2) {
+  animation-delay: .2s;
+}
+
+.escribiendo span:nth-child(3) {
+  animation-delay: .4s;
+}
+
+.texto-cargando {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@keyframes pulsar {
+  from {
+    opacity: .3;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Barra inferior */
+
+.chat-footer {
+  padding: 15px 25px 12px;
+  flex-shrink: 0;
+}
+
+.formulario-chat {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, .08);
+}
+
+.formulario-chat:focus-within {
+  border-color: var(--primary);
+}
+
+.formulario-chat textarea {
+  flex: 1;
+  resize: vertical;
+  min-height: 28px;
+  max-height: 140px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  padding: 5px;
+}
+
+.formulario-chat textarea::placeholder {
+  color: var(--muted);
+}
+
+.boton-enviar {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #171717;
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.boton-enviar:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.aviso {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+.mensaje-error {
+  padding: 14px;
+  border: 1px solid var(--bad);
+  border-radius: 10px;
+  color: var(--bad);
+  background: var(--card);
+}
+
+/* Adaptación para móviles */
+
+@media (max-width: 650px) {
+  :host {
+    height: calc(100dvh - 60px);
+  }
+
+  .chat-messages {
+    padding: 22px 15px;
+  }
+
+  .chat-header {
+    padding: 14px 16px;
+  }
+
+  .chat-footer {
+    padding: 12px;
+  }
+
+  .burbuja {
+    max-width: 90%;
+  }
+
+  .sugerencias {
+    grid-template-columns: 1fr;
+  }
+
+  .bienvenida h2 {
+    font-size: 23px;
+  }
+}

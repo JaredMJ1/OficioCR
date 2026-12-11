@@ -1,0 +1,35 @@
+<!doctype html>
+
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <h2>Oficio<span>CR</span></h2>
+    <p>Tu espacio de trabajo</p>
+  </div>
+
+  <div class="menu-title">MENÚ PRINCIPAL</div>
+
+  <nav class="menu">
+    @for (item of opciones; track item.ruta) {
+      <a
+        [routerLink]="item.ruta"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }">
+        <span class="menu-icon">{{ item.icono }}</span>
+        <span class="menu-text">{{ item.nombre }}</span>
+      </a>
+    }
+  </nav>
+
+  <div class="sidebar-bottom">
+    <div class="help-card">
+      <span>💡</span>
+      <strong>¿Necesitas ayuda?</strong>
+      <p>Estamos aquí para ayudarte.</p>
+    </div>
+
+    <button class="logout-btn" (click)="cerrarSesion()">
+      <span>↪</span>
+      Cerrar sesión
+    </button>
+  </div>
+</aside>

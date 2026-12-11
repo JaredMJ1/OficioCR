@@ -1,0 +1,63 @@
+<!doctype html>
+<div class="dashboard-layout">
+  <app-sidebar></app-sidebar>
+
+  <div class="dashboard-area">
+    <app-header></app-header>
+
+    <main class="dashboard-page">
+      <section class="welcome">
+        <div>
+          <span class="welcome-label">PANEL DE ADMINISTRACIÓN</span>
+          <h1>¡Bienvenido, {{ nombre }}!</h1>
+          <p>Administra y supervisa la plataforma OficioCR.</p>
+        </div>
+        <div class="welcome-icon">🛡️</div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card">
+          <span class="stat-icon">👥</span>
+          <p>Usuarios registrados</p>
+          <h2>{{ usuarios }}</h2>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-icon">🛠️</span>
+          <p>Servicios publicados</p>
+          <h2>{{ servicios }}</h2>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-icon">📋</span>
+          <p>Solicitudes</p>
+          <h2>{{ solicitudes }}</h2>
+        </article>
+      </section>
+
+      <section class="content-section">
+        <h2>Accesos rápidos</h2>
+
+        <div class="actions-grid">
+          <a routerLink="/categorias" class="action-card">
+            <span>📁</span>
+            <h3>Gestionar categorías</h3>
+            <p>Administra las categorías de servicios.</p>
+          </a>
+
+          <a routerLink="/buscar" class="action-card">
+            <span>🛠️</span>
+            <h3>Ver servicios</h3>
+            <p>Consulta los servicios disponibles.</p>
+          </a>
+
+          <a routerLink="/mensajes" class="action-card">
+            <span>💬</span>
+            <h3>Mensajes</h3>
+            <p>Consulta las conversaciones.</p>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>

@@ -1,0 +1,129 @@
+<div class="chat-container">
+
+  <header class="chat-header">
+    <div class="avatar-ia">✦</div>
+    <div>
+      <h1>OficioCR AI</h1>
+      <span>Tu asistente inteligente de servicios</span>
+    </div>
+  </header>
+
+  <main class="chat-messages">
+
+    @if (recomendaciones.length === 0 && !cargando) {
+      <div class="bienvenida">
+        <div class="bienvenida-icono">✦</div>
+        <h2>¿En qué puedo ayudarte?</h2>
+        <p>
+          Cuéntame qué servicio necesitas y buscaré profesionales
+          registrados en OficioCR que puedan ayudarte.
+        </p>
+
+        <div class="sugerencias">
+          <button type="button"
+            (click)="consulta = 'Necesito un electricista para revisar una instalación'">
+            ⚡ Necesito un electricista
+          </button>
+
+          <button type="button"
+            (click)="consulta = 'Tengo una fuga de agua en mi casa'">
+            🔧 Tengo una fuga de agua
+          </button>
+
+          <button type="button"
+            (click)="consulta = 'Necesito alguien para pintar mi casa'">
+            🎨 Necesito pintar mi casa
+          </button>
+
+          <button type="button"
+            (click)="consulta = 'Busco un profesional para reparar mi techo'">
+            🏠 Reparar mi techo
+          </button>
+        </div>
+      </div>
+    }
+
+    @for (item of recomendaciones; track item.id) {
+
+      <div class="mensaje mensaje-usuario">
+        <div class="burbuja usuario">
+          {{ item.consulta }}
+        </div>
+      </div>
+
+      <div class="mensaje mensaje-asistente">
+        <div class="avatar-mensaje">✦</div>
+
+        <div class="contenido-asistente">
+          <span class="nombre-asistente">OficioCR AI</span>
+          <div class="respuesta">
+            {{ item.respuesta }}
+          </div>
+
+          @if (item.creadoEn) {
+            <span class="fecha">
+              {{ item.creadoEn | date:'dd/MM/yyyy HH:mm' }}
+            </span>
+          }
+        </div>
+      </div>
+
+    }
+
+    @if (cargando) {
+      <div class="mensaje mensaje-asistente">
+        <div class="avatar-mensaje">✦</div>
+        <div class="contenido-asistente">
+          <span class="nombre-asistente">OficioCR AI</span>
+          <div class="escribiendo">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <p class="texto-cargando">
+            Estoy analizando tu solicitud...
+          </p>
+        </div>
+      </div>
+    }
+
+    @if (error) {
+      <div class="mensaje-error">
+        {{ error }}
+      </div>
+    }
+
+  </main>
+
+  <footer class="chat-footer">
+
+    <form class="formulario-chat" (ngSubmit)="recomendar()">
+
+      <textarea
+        name="consulta"
+        [(ngModel)]="consulta"
+        placeholder="Escribe tu mensaje..."
+        rows="1"
+        maxlength="2000"
+        [disabled]="cargando"
+        required>
+      </textarea>
+
+      <button
+        type="submit"
+        class="boton-enviar"
+        [disabled]="cargando || !consulta.trim()"
+        aria-label="Enviar mensaje">
+        ↑
+      </button>
+
+    </form>
+
+    <p class="aviso">
+      OficioCR AI puede cometer errores. Verifica la información
+      antes de contratar un servicio.
+    </p>
+
+  </footer>
+
+</div>

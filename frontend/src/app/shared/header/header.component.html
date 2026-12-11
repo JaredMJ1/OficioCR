@@ -1,0 +1,102 @@
+<header class="header">
+  <div class="header-left">
+    <h2>Oficio<span>CR</span></h2>
+    <p>Panel de control</p>
+  </div>
+
+  <div class="header-right">
+
+    <button
+      type="button"
+      class="theme-btn"
+      (click)="alternarTema()"
+      [attr.aria-label]="oscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'"
+      [title]="oscuro ? 'Modo claro' : 'Modo oscuro'">
+      {{ oscuro ? '☀️' : '🌙' }}
+    </button>
+
+    <div class="notification-container">
+      <button
+        class="notification-btn"
+        type="button"
+        aria-label="Notificaciones"
+        [attr.aria-expanded]="mostrarNotificaciones"
+        (click)="alternarNotificaciones()">
+
+        🔔
+
+        <span
+          class="notification-count"
+          *ngIf="cantidadNoLeidas > 0">
+          {{ cantidadNoLeidas > 99 ? '99+' : cantidadNoLeidas }}
+        </span>
+      </button>
+
+      <div class="notification-panel" *ngIf="mostrarNotificaciones">
+
+        <div class="notification-panel-header">
+          <strong>Notificaciones</strong>
+
+          <button
+            type="button"
+            *ngIf="cantidadNoLeidas > 0"
+            (click)="marcarTodasComoLeidas()">
+            Marcar todas como leídas
+          </button>
+        </div>
+
+        <div class="notification-loading" *ngIf="cargandoNotificaciones">
+          Cargando notificaciones...
+        </div>
+
+        <div
+          class="notification-empty"
+          *ngIf="!cargandoNotificaciones && notificaciones.length === 0">
+          No tienes notificaciones.
+        </div>
+
+        <div
+          class="notification-list"
+          *ngIf="!cargandoNotificaciones && notificaciones.length > 0">
+
+          <button
+            type="button"
+            class="notification-item"
+            *ngFor="let notificacion of notificaciones"
+            [class.unread]="!notificacion.leida"
+            (click)="marcarComoLeida(notificacion)">
+
+            <span class="notification-type">
+              🔔 {{ notificacion.tipo }}
+            </span>
+
+            <span class="notification-content">
+              {{ notificacion.contenido }}
+            </span>
+
+            <span class="notification-date">
+              {{ notificacion.creadoEn | date:'dd/MM/yyyy HH:mm' }}
+            </span>
+
+            <span class="notification-status">
+              {{ notificacion.leida
+                ? 'Leída'
+                : 'Sin leer · Pulsa para marcar como leída' }}
+            </span>
+
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="user-info">
+      <div class="avatar">{{ inicial }}</div>
+
+      <div class="user-details">
+        <strong>{{ nombre }}</strong>
+        <span>{{ rolNombre }}</span>
+      </div>
+    </div>
+
+  </div>
+</header>

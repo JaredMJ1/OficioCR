@@ -1,0 +1,279 @@
+
+<div class="categories-page">
+
+  <header class="page-header">
+    <div class="header-content">
+      <div class="brand">
+        <div class="brand-icon">🏠</div>
+        <div class="brand-name">Oficio<span>CR</span></div>
+      </div>
+
+      <div class="header-user">
+        <span class="user-greeting">Gestión de categorías</span>
+        <div class="user-avatar">👤</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+
+    <section class="hero-section">
+      <div class="hero-text">
+        <span class="section-tag">ADMINISTRACIÓN</span>
+        <h1>Gestión de categorías</h1>
+        <p>
+          Administra las categorías de servicios disponibles en OficioCR.
+          Puedes registrar, consultar, editar y desactivar categorías.
+        </p>
+      </div>
+
+      <div class="hero-decoration">
+        <div class="decoration-circle circle-one"></div>
+        <div class="decoration-circle circle-two"></div>
+        <div class="hero-emoji">🛠️</div>
+      </div>
+    </section>
+
+    @if (mensaje) {
+      <div class="alert alert-success">
+        <span>✓</span>
+        {{ mensaje }}
+      </div>
+    }
+
+    @if (error) {
+      <div class="alert alert-error">
+        <span>!</span>
+        {{ error }}
+      </div>
+    }
+
+    <section class="categories-section">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-tag">CATÁLOGO</span>
+          <h2>Categorías registradas</h2>
+          <p>Consulta y administra las categorías de la plataforma.</p>
+        </div>
+
+        <div class="category-counter">
+          <strong>{{ categorias.length }}</strong>
+          <span>Categorías</span>
+        </div>
+      </div>
+
+      <div class="toolbar">
+
+        <div class="search-container">
+          <span class="search-icon">🔎</span>
+          <input
+            type="text"
+            [(ngModel)]="busqueda"
+            placeholder="Buscar por nombre o descripción..."
+            aria-label="Buscar categorías">
+        </div>
+
+        @if (esAdministrador) {
+          <button
+            class="primary-button"
+            type="button"
+            (click)="nuevaCategoria()">
+            <span>＋</span>
+            Nueva categoría
+          </button>
+        }
+
+      </div>
+
+      @if (cargando) {
+        <div class="loading-state">
+          <div class="loader"></div>
+          <p>Cargando categorías...</p>
+        </div>
+      } @else {
+
+        @if (categoriasFiltradas.length > 0) {
+
+          <div class="categories-grid">
+
+            @for (categoria of categoriasFiltradas; track categoria.id; let i = $index) {
+
+              <article class="category-card">
+
+                <div class="card-top">
+                  <div class="category-icon">📁</div>
+                  <span class="category-number">
+                    {{ (i + 1).toString().padStart(2, '0') }}
+                  </span>
+                </div>
+
+                <h3>{{ categoria.nombre }}</h3>
+
+                <p class="category-description">
+                  {{ categoria.descripcion || 'Sin descripción disponible.' }}
+                </p>
+
+                <details class="category-details">
+                  <summary>Ver detalles</summary>
+                  <div class="details-content">
+                    <p><strong>Nombre:</strong> {{ categoria.nombre }}</p>
+                    <p><strong>Descripción:</strong> {{ categoria.descripcion || 'Sin descripción' }}</p>
+                  </div>
+                </details>
+
+                @if (esAdministrador) {
+                  <div class="card-actions">
+                    <button
+                      class="edit-button"
+                      type="button"
+                      (click)="editarCategoria(categoria)">
+                      ✏️ Editar
+                    </button>
+
+                    <button
+                      class="delete-button"
+                      type="button"
+                      (click)="(categoria)">
+                      🗑️ Eliminar
+                    </button>
+                  </div>
+                }
+
+              </article>
+
+            }
+
+          </div>
+
+        } @else {
+
+          <div class="empty-state">
+            <div class="empty-icon">📂</div>
+            <h3>No se encontraron categorías</h3>
+            <p>
+              @if (busqueda) {
+                Intenta buscar con otro nombre o descripción.
+              } @else {
+                Todavía no hay categorías registradas.
+              }
+            </p>
+          </div>
+
+        }
+
+      }
+
+    </section>
+
+    @if (mostrarFormulario) {
+
+      <div class="modal-overlay" (click)="cancelar()">
+
+        <div class="modal-container" (click)="$event.stopPropagation()">
+
+          <div class="modal-header">
+            <div>
+              <span class="section-tag">
+                {{ categoriaEditado !== null ? 'ACTUALIZACIÓN' : 'NUEVO REGISTRO' }}
+              </span>
+
+              <h2>
+                {{ categoriaEditado !== null ? 'Editar categoría' : 'Registrar categoría' }}
+              </h2>
+
+              <p>Completa la información de la categoría.</p>
+            </div>
+
+            <button
+              type="button"
+              class="close-button"
+              (click)="cancelar()">
+              ×
+            </button>
+          </div>
+
+          <form (ngSubmit)="guardarCategoria()" #categoriaForm="ngForm">
+
+            <div class="form-group">
+              <label for="nombre">Nombre de la categoría *</label>
+
+              <input
+                id="nombre"
+                type="text"
+                name="nombre"
+                [(ngModel)]="formulario.nombre"
+                placeholder="Ej. Plomería"
+                maxlength="100"
+                required>
+            </div>
+
+            <div class="form-group">
+              <label for="descripcion">Descripción *</label>
+
+              <textarea
+                id="descripcion"
+                name="descripcion"
+                [(ngModel)]="formulario.descripcion"
+                placeholder="Describe los servicios que pertenecen a esta categoría..."
+                rows="5"
+                maxlength="500"
+                required>
+              </textarea>
+
+              <span class="field-hint">
+                {{ formulario.descripcion.length }}/500 caracteres
+              </span>
+            </div>
+
+            @if (error) {
+              <div class="form-error">
+                {{ error }}
+              </div>
+            }
+
+            <div class="modal-actions">
+              <button
+                type="button"
+                class="cancel-button"
+                (click)="cancelar()"
+                [disabled]="guardado">
+                Cancelar
+              </button>
+
+              <button
+                type="submit"
+                class="primary-button"
+                [disabled]="guardado || !categoriaForm.valid">
+                {{ guardado ? 'Guardando...' : (categoriaEditado !== null ? 'Guardar cambios' : 'Registrar categoría') }}
+              </button>
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    }
+
+    <section class="help-banner">
+      <div class="help-icon">💡</div>
+      <div class="help-text">
+        <h2>Organiza tus servicios</h2>
+        <p>
+          Mantén actualizado el catálogo para facilitar la búsqueda
+          de profesionales en OficioCR.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="page-footer">
+    <strong>Oficio<span>CR</span></strong>
+    <p>Conectamos personas con profesionales de confianza.</p>
+    <small>© 2026 OficioCR. Todos los derechos reservados.</small>
+  </footer>
+
+</div>

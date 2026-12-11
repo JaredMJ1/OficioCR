@@ -1,0 +1,201 @@
+<!doctype html>
+<div class="pagina-solicitudes">
+
+  <header class="encabezado">
+    <div>
+      <span class="etiqueta">OFICIOCR</span>
+      <h1>Solicitar servicios</h1>
+      <p>Encontrá profesionales y solicitá el servicio que necesitás.</p>
+    </div>
+    <div class="encabezado-icono">🛠️</div>
+  </header>
+
+  <div class="mensaje exito" *ngIf="mensaje">
+    <span>✓</span>
+    {{ mensaje }}
+  </div>
+
+  <div class="mensaje error" *ngIf="error">
+    <span>!</span>
+    {{ error }}
+  </div>
+
+  <section class="seccion">
+
+    <div class="titulo-seccion">
+      <div>
+        <h2>Servicios disponibles</h2>
+        <p>Seleccioná un servicio para realizar una solicitud.</p>
+      </div>
+      <span class="contador">{{ servicios.length }} servicios</span>
+    </div>
+
+    <div class="cargando" *ngIf="cargandoServicios">
+      <div class="spinner"></div>
+      <p>Cargando servicios...</p>
+    </div>
+
+    <div class="sin-resultados"
+         *ngIf="!cargandoServicios && servicios.length === 0">
+      <div class="vacio-icono">🔍</div>
+      <h3>No hay servicios disponibles</h3>
+      <p>Actualmente no hay servicios publicados.</p>
+    </div>
+
+    <div class="servicios-grid"
+         *ngIf="!cargandoServicios && servicios.length > 0">
+
+      <article class="servicio-card" *ngFor="let servicio of servicios">
+
+        <div class="servicio-superior">
+          <div class="icono-servicio">🔧</div>
+          <span class="disponible">Disponible</span>
+        </div>
+
+        <h3>{{ servicio.nombre }}</h3>
+
+        <div class="datos-servicio">
+          <span>Trabajador #{{ servicio.trabajadorId }}</span>
+        </div>
+
+        <button class="btn-solicitar"
+                (click)="abrirFormulario(servicio)">
+          Solicitar servicio
+          <span>→</span>
+        </button>
+
+      </article>
+
+    </div>
+
+  </section>
+
+  <section class="seccion">
+
+    <div class="titulo-seccion">
+      <div>
+        <h2>Mis solicitudes</h2>
+        <p>Consultá el estado de los servicios que solicitaste.</p>
+      </div>
+      <span class="contador">{{ solicitudes.length }} solicitudes</span>
+    </div>
+
+    <div class="cargando" *ngIf="cargandoSolicitudes">
+      <div class="spinner"></div>
+      <p>Cargando tus solicitudes...</p>
+    </div>
+
+    <div class="sin-resultados"
+         *ngIf="!cargandoSolicitudes && solicitudes.length === 0">
+      <div class="vacio-icono">📋</div>
+      <h3>Todavía no tenés solicitudes</h3>
+      <p>Cuando solicités un servicio, aparecerá aquí.</p>
+    </div>
+
+    <div class="solicitudes-lista"
+         *ngIf="!cargandoSolicitudes && solicitudes.length > 0">
+
+      <article class="solicitud-card"
+               *ngFor="let solicitud of solicitudes">
+
+        <div class="solicitud-icono">📄</div>
+
+        <div class="solicitud-info">
+          <h3>{{ obtenerNombreServicio(solicitud.servicioId) }}</h3>
+          <p>{{ solicitud.descripcion }}</p>
+
+          <div class="detalles">
+            <span>📍 {{ solicitud.direccion }}</span>
+            <span>📅 {{ solicitud.fechaSolicitada | date:'dd/MM/yyyy' }}</span>
+            <span>#{{ solicitud.id }}</span>
+          </div>
+        </div>
+
+        <div class="estado-contenedor">
+          <span class="estado"
+                [ngClass]="obtenerClaseEstado(solicitud.estadoSolicitudId)">
+            {{ obtenerEstado(solicitud.estadoSolicitudId) }}
+          </span>
+        </div>
+
+      </article>
+
+    </div>
+
+  </section>
+
+</div>
+
+<div class="modal-fondo" *ngIf="mostrarFormulario">
+
+  <div class="modal">
+
+    <div class="modal-encabezado">
+      <div>
+        <span class="etiqueta">NUEVA SOLICITUD</span>
+        <h2>{{ servicioSeleccionado?.nombre }}</h2>
+      </div>
+
+      <button type="button" class="btn-cerrar"
+              (click)="cerrarFormulario()">×</button>
+    </div>
+
+    <p class="modal-descripcion">
+      Completá los datos para enviar tu solicitud al trabajador.
+    </p>
+
+    <form (ngSubmit)="crearSolicitud()">
+
+      <div class="campo">
+        <label for="descripcion">Descripción del trabajo</label>
+        <textarea
+          id="descripcion"
+          name="descripcion"
+          [(ngModel)]="nuevaSolicitud.descripcion"
+          placeholder="Explicá qué trabajo necesitás..."
+          rows="4"
+          required>
+        </textarea>
+      </div>
+
+      <div class="campo">
+        <label for="direccion">Dirección del servicio</label>
+        <input
+          id="direccion"
+          name="direccion"
+          type="text"
+          [(ngModel)]="nuevaSolicitud.direccion"
+          placeholder="Ingresá la dirección donde se realizará"
+          required>
+      </div>
+
+      <div class="campo">
+        <label for="fecha">Fecha solicitada</label>
+        <input
+          id="fecha"
+          name="fecha"
+          type="date"
+          [(ngModel)]="nuevaSolicitud.fechaSolicitada"
+          [min]="fechaMinima"
+          required>
+      </div>
+
+      <div class="modal-acciones">
+        <button type="button"
+                class="btn-cancelar"
+                (click)="cerrarFormulario()">
+          Cancelar
+        </button>
+
+        <button type="submit"
+                class="btn-confirmar"
+                [disabled]="guardando">
+          {{ guardando ? 'Enviando...' : 'Enviar solicitud' }}
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

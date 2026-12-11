@@ -1,0 +1,208 @@
+<!doctype html>
+<div class="solicitudes-container">
+
+  <div class="page-header">
+    <div>
+      <span class="section-label">GESTIÓN DE TRABAJO</span>
+      <h1>Solicitudes</h1>
+      <p>Administra las solicitudes recibidas por tus servicios.</p>
+    </div>
+
+    <div class="total-solicitudes">
+      <span>{{ solicitudes.length }}</span>
+      <small>Solicitudes recibidas</small>
+    </div>
+  </div>
+
+  <div
+    class="mensaje"
+    *ngIf="mensaje"
+    [ngClass]="tipoMensaje">
+    {{ mensaje }}
+  </div>
+
+  <div class="filtros">
+    <label for="filtroEstado">Filtrar por estado</label>
+
+    <select
+      id="filtroEstado"
+      [value]="filtroEstado"
+      (change)="filtroEstado = $any($event.target).value">
+
+      <option value="TODOS">Todos los estados</option>
+      <option value="1">Pendientes</option>
+      <option value="2">Aceptadas</option>
+      <option value="3">Rechazadas</option>
+      <option value="4">En proceso</option>
+      <option value="5">Completadas</option>
+      <option value="6">Canceladas</option>
+    </select>
+  </div>
+
+  <div class="loading" *ngIf="cargando">
+    Cargando solicitudes...
+  </div>
+
+  <div
+    class="empty-state"
+    *ngIf="!cargando && solicitudesFiltradas.length === 0">
+
+    <div class="empty-icon">📋</div>
+    <h3>No hay solicitudes</h3>
+    <p>Cuando un cliente solicite uno de tus servicios, aparecerá aquí.</p>
+  </div>
+
+  <div class="solicitudes-grid" *ngIf="!cargando">
+
+    <div
+      class="solicitud-card"
+      *ngFor="let solicitud of solicitudesFiltradas">
+
+      <div class="card-header">
+        <span class="solicitud-id">Solicitud #{{ solicitud.id }}</span>
+
+        <span
+          class="estado"
+          [ngClass]="obtenerClaseEstado(solicitud.estadoSolicitudId)">
+          {{ obtenerNombreEstado(solicitud.estadoSolicitudId) }}
+        </span>
+      </div>
+
+      <div class="card-body">
+        <h3>{{ obtenerNombreServicio(solicitud.servicioId) }}</h3>
+
+        <p class="descripcion">
+          {{ solicitud.descripcion }}
+        </p>
+
+        <div class="info-item">
+          <span>👤</span>
+          <div>
+            <small>Cliente</small>
+            <strong>Cliente #{{ solicitud.clienteId }}</strong>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <span>📍</span>
+          <div>
+            <small>Dirección</small>
+            <strong>{{ solicitud.direccion }}</strong>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <span>📅</span>
+          <div>
+            <small>Fecha solicitada</small>
+            <strong>{{ solicitud.fechaSolicitada | date:'dd/MM/yyyy' }}</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-actions">
+        <button
+          class="btn-details"
+          (click)="abrirDetalle(solicitud)">
+          Ver detalles
+        </button>
+
+        <ng-container [ngSwitch]="solicitud.estadoSolicitudId">
+
+          <ng-container *ngSwitchCase="1">
+            <button
+              class="btn-accept"
+              (click)="aceptarSolicitud(solicitud)">
+              Aceptar
+            </button>
+
+            <button
+              class="btn-reject"
+              (click)="rechazarSolicitud(solicitud)">
+              Rechazar
+            </button>
+          </ng-container>
+
+          <button
+            *ngSwitchCase="2"
+            class="btn-process"
+            (click)="iniciarServicio(solicitud)">
+            Iniciar servicio
+          </button>
+
+          <button
+            *ngSwitchCase="4"
+            class="btn-complete"
+            (click)="completarServicio(solicitud)">
+            Completar
+          </button>
+
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" *ngIf="mostrarDetalle && solicitudSeleccionada">
+
+  <div class="modal">
+
+    <div class="modal-header">
+      <div>
+        <span class="section-label">DETALLE</span>
+        <h2>Solicitud #{{ solicitudSeleccionada.id }}</h2>
+      </div>
+
+      <button class="close-button" (click)="cerrarDetalle()">×</button>
+    </div>
+
+    <div class="modal-body">
+
+      <div class="detail-item">
+        <small>Servicio</small>
+        <strong>
+          {{ obtenerNombreServicio(solicitudSeleccionada.servicioId) }}
+        </strong>
+      </div>
+
+      <div class="detail-item">
+        <small>Cliente</small>
+        <strong>Cliente #{{ solicitudSeleccionada.clienteId }}</strong>
+      </div>
+
+      <div class="detail-item">
+        <small>Descripción</small>
+        <p>{{ solicitudSeleccionada.descripcion }}</p>
+      </div>
+
+      <div class="detail-item">
+        <small>Dirección</small>
+        <strong>{{ solicitudSeleccionada.direccion }}</strong>
+      </div>
+
+      <div class="detail-item">
+        <small>Fecha solicitada</small>
+        <strong>
+          {{ solicitudSeleccionada.fechaSolicitada | date:'dd/MM/yyyy' }}
+        </strong>
+      </div>
+
+      <div class="detail-item">
+        <small>Estado</small>
+        <span
+          class="estado"
+          [ngClass]="obtenerClaseEstado(solicitudSeleccionada.estadoSolicitudId)">
+          {{ obtenerNombreEstado(solicitudSeleccionada.estadoSolicitudId) }}
+        </span>
+      </div>
+
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-details" (click)="cerrarDetalle()">
+        Cerrar
+      </button>
+    </div>
+
+  </div>
+</div>

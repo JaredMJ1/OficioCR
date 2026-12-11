@@ -1,0 +1,70 @@
+
+<div class="dashboard-layout">
+  <app-sidebar></app-sidebar>
+
+  <div class="dashboard-area">
+    <app-header></app-header>
+
+    <main class="dashboard-page">
+
+      <section class="welcome">
+        <div>
+          <span class="welcome-label">PANEL DE CLIENTE</span>
+          <h1>¡Bienvenido, {{ nombre }}!</h1>
+          <p>Encuentra profesionales y administra tus solicitudes.</p>
+        </div>
+
+        <div class="welcome-icon">👋</div>
+      </section>
+
+      <section class="stats-grid">
+
+        <article class="stat-card">
+          <span class="stat-icon">📋</span>
+          <p>Mis solicitudes</p>
+          <h2>{{ solicitudes }}</h2>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-icon">💬</span>
+          <p>Mensajes</p>
+          <h2>{{ mensajes }}</h2>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-icon">💳</span>
+          <p>Pagos</p>
+          <h2>{{ pagos }}</h2>
+        </article>
+
+      </section>
+
+      <section class="content-section">
+        <h2>¿Qué deseas hacer?</h2>
+
+        <div class="actions-grid">
+
+          <a routerLink="/buscar" class="action-card">
+            <span>🔎</span>
+            <h3>Buscar servicios</h3>
+            <p>Encuentra profesionales para lo que necesitas.</p>
+          </a>
+
+          <a routerLink="/asistente" class="action-card">
+            <span>🤖</span>
+            <h3>Asistente IA</h3>
+            <p>Obtén ayuda para encontrar servicios.</p>
+          </a>
+
+          <a routerLink="/solicitudCliente" class="action-card">
+            <span>📋</span>
+            <h3>Mis solicitudes</h3>
+            <p>Consulta el estado de tus solicitudes.</p>
+          </a>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>

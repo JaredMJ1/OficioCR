@@ -1,0 +1,36 @@
+<!doctype html>
+
+<section class="profile-container">
+  <div class="profile-cover">
+    <div class="profile-avatar">{{ inicial }}</div>
+  </div>
+
+  <div class="profile-content">
+    <div class="profile-heading">
+      <div>
+        <h1>{{ nombre }}</h1>
+        <p>{{ rolNombre }}</p>
+      </div>
+
+      <button class="edit-btn">Editar perfil</button>
+    </div>
+
+    <div class="profile-information">
+      <div class="info-item">
+        <span>✉️</span>
+        <div>
+          <small>Correo electrónico</small>
+          <strong>{{ correo }}</strong>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <span>📱</span>
+        <div>
+          <small>Teléfono</small>
+          <strong>{{ telefono }}</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

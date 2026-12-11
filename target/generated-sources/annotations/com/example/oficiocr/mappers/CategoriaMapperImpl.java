@@ -9,8 +9,13 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
+<<<<<<< Updated upstream
     date = "2026-12-10T19:55:17-0600",
     comments = "version: 1.6.3, compiler: javac, environment: Java 25.0.4.1 (Eclipse Adoptium)"
+=======
+    date = "2026-12-10T19:20:44-0600",
+    comments = "version: 1.6.3, compiler: javac, environment: Java 21.0.10 (Oracle Corporation)"
+>>>>>>> Stashed changes
 )
 @Component
 public class CategoriaMapperImpl implements CategoriaMapper {
